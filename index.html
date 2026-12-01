@@ -1,452 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alkeme Space — Digital Marketing Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alkeme Space</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-:root{
-  --black:#0F0F0F;
-  --off-white:#F5F3EE;
-  --white:#FFFFFF;
-  --coral:#FF5C3A;
-  --lavender:#C8B8F0;
-  --mint:#B2E4D4;
-  --yellow:#F5E642;
-  --mid-gray:#5A5A5A;
-  --light-gray:#E8E6E1;
-  --dark-section:#1A1A1A;
-}
-body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--black);font-size:16px;line-height:1.6;overflow-x:hidden}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3.5rem;background:var(--off-white);border-bottom:1.5px solid var(--black)}
-.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:-0.01em;color:var(--black);text-decoration:none}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--black);text-decoration:none;opacity:0.5;transition:opacity 0.2s}
-.nav-links a:hover{opacity:1}
-.nav-cta{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);background:var(--black);padding:0.65rem 1.5rem;text-decoration:none;border:1.5px solid var(--black);transition:background 0.2s,color 0.2s}
-.nav-cta:hover{background:var(--coral);border-color:var(--coral)}
-
-/* HERO */
-#hero{min-height:100vh;padding-top:72px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--off-white);border-bottom:1.5px solid var(--black)}
-.hero-shapes{position:absolute;inset:0;pointer-events:none}
-.shape-blob-coral{position:absolute;width:480px;height:480px;background:var(--coral);border-radius:50% 50% 50% 30% / 50% 30% 50% 50%;top:8%;right:8%;opacity:0.9}
-.shape-blob-lav{position:absolute;width:260px;height:260px;background:var(--lavender);border-radius:50%;top:22%;right:28%;opacity:1}
-.shape-dot-yellow{position:absolute;width:120px;height:120px;background:var(--yellow);border-radius:50%;bottom:18%;right:18%;opacity:1}
-.shape-ring{position:absolute;width:220px;height:220px;border-radius:50%;border:1.5px solid var(--black);top:12%;left:55%;opacity:0.25}
-.hero-content{position:relative;z-index:2;padding:0 3.5rem 4rem}
-.hero-eyebrow{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
-.hero-eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--black)}
-h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:800;line-height:1;letter-spacing:-0.02em;color:var(--black);margin-bottom:2.5rem;max-width:900px}
-h1 span.accent{color:var(--coral)}
-.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.hero-desc{font-size:1.05rem;color:var(--mid-gray);max-width:380px;line-height:1.75;font-weight:400}
-.hero-actions{display:flex;gap:1rem;align-items:center;flex-shrink:0}
-.btn-primary{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);background:var(--black);padding:1rem 2rem;text-decoration:none;border:1.5px solid var(--black);transition:background 0.2s,color 0.2s,border-color 0.2s;white-space:nowrap}
-.btn-primary:hover{background:var(--coral);border-color:var(--coral)}
-.btn-outline{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--black);background:transparent;padding:1rem 2rem;text-decoration:none;border:1.5px solid var(--black);transition:background 0.2s;white-space:nowrap}
-.btn-outline:hover{background:var(--light-gray)}
-
-/* TICKER */
-.ticker-wrap{background:var(--black);overflow:hidden;padding:0.9rem 0;border-bottom:1.5px solid var(--black)}
-.ticker{display:flex;animation:ticker 32s linear infinite;white-space:nowrap}
-.ticker-item{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;padding:0 2.5rem;color:var(--off-white);flex-shrink:0;opacity:0.6}
-.ticker-item.star{opacity:1;color:var(--coral)}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* SHARED */
-section{padding:7rem 3.5rem}
-.section-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:1rem}
-.section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-0.015em;color:var(--black)}
-.section-title .accent{color:var(--coral)}
-
-/* WHAT WE DO */
-#services{background:var(--off-white);border-bottom:1.5px solid var(--black)}
-.services-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
-.services-tagline{font-size:1rem;color:var(--mid-gray);max-width:340px;line-height:1.75}
-.services-grid{display:grid;grid-template-columns:repeat(2,1fr);border:1.5px solid var(--black)}
-.svc{padding:2.75rem;border:0.75px solid var(--black);transition:background 0.2s;position:relative;overflow:hidden}
-.svc:hover{background:var(--black);color:var(--off-white)}
-.svc:hover .svc-num,.svc:hover .svc-name,.svc:hover .svc-desc{color:var(--off-white)}
-.svc:hover .svc-tag{background:var(--coral);color:var(--white);border-color:var(--coral)}
-.svc-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;color:var(--coral);margin-bottom:1.5rem}
-.svc-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:-0.02em;color:var(--black);margin-bottom:0.85rem;line-height:1.15}
-.svc-desc{font-size:0.88rem;color:var(--mid-gray);line-height:1.85;max-width:380px}
-.svc-tag{display:inline-block;margin-top:1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.64rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;border:1px solid var(--black);padding:0.3rem 0.85rem;transition:background 0.2s,color 0.2s,border-color 0.2s}
-
-/* ABOUT */
-#about{background:var(--black);color:var(--off-white);border-bottom:1.5px solid #333}
-#about .section-label{color:rgba(245,243,238,0.4)}
-#about .section-title{color:var(--off-white)}
-.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:3.5rem}
-.about-copy p{font-size:0.97rem;color:rgba(245,243,238,0.65);line-height:1.9;margin-bottom:1.4rem;max-width:480px}
-.about-copy p strong{color:var(--off-white);font-weight:500}
-.about-copy p.big{font-size:1.15rem;color:var(--off-white);font-weight:400;line-height:1.75}
-.about-visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.about-card{padding:2rem;border:1px solid rgba(245,243,238,0.15)}
-.about-card.highlight{background:var(--coral);border-color:var(--coral)}
-.about-card-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.75rem;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--off-white);margin-bottom:0.5rem}
-.about-card.highlight .about-card-num{color:var(--white)}
-.about-card-label{font-size:0.8rem;color:rgba(245,243,238,0.5);line-height:1.5}
-.about-card.highlight .about-card-label{color:rgba(255,255,255,0.75)}
-.about-card.tall{grid-column:1/-1;background:rgba(245,243,238,0.05);padding:2rem}
-.about-card.tall .quote-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:600;letter-spacing:-0.02em;color:var(--off-white);line-height:1.4}
-.about-card.tall .quote-attr{font-size:0.75rem;color:rgba(245,243,238,0.35);margin-top:0.75rem;letter-spacing:0.1em;text-transform:uppercase}
-.founder-tag{display:inline-flex;align-items:center;gap:0.6rem;background:var(--yellow);color:var(--black);padding:0.6rem 1.1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-top:2rem}
-.founder-dot{width:8px;height:8px;border-radius:50%;background:var(--black)}
-
-/* HOW */
-#how{background:var(--lavender);border-bottom:1.5px solid var(--black)}
-#how .section-title{color:var(--black)}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:4rem;border:1.5px solid var(--black)}
-.how-step{padding:2.5rem;border-right:1px solid var(--black);transition:background 0.2s}
-.how-step:last-child{border-right:none}
-.how-step:hover{background:var(--black)}
-.how-step:hover .how-step-title,.how-step:hover .how-step-desc,.how-step:hover .how-step-num{color:var(--off-white)}
-.how-step-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.2em;color:var(--black);opacity:0.4;margin-bottom:1.5rem}
-.how-step-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em;color:var(--black);margin-bottom:0.75rem}
-.how-step-desc{font-size:0.88rem;color:rgba(15,15,15,0.65);line-height:1.85}
-
-/* WHO */
-#who{background:var(--off-white);border-bottom:1.5px solid var(--black)}
-.who-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:3.5rem}
-.who-list{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:0}
-.who-list li{display:flex;align-items:center;gap:1rem;font-size:0.95rem;font-weight:400;color:var(--black);padding:1.1rem 0;border-bottom:1px solid var(--light-gray)}
-.who-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex-shrink:0}
-.who-big-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:800;letter-spacing:-0.025em;line-height:1.05;color:var(--black)}
-.who-big-text .line-mint{color:var(--black);-webkit-text-stroke:2px var(--black);-webkit-text-fill-color:transparent}
-.who-big-cta{margin-top:2.5rem}
-.who-sub{font-size:0.9rem;color:var(--mid-gray);margin-top:1.25rem;max-width:360px;line-height:1.8}
-
-/* STATS BAND */
-#stats{background:var(--coral);border-bottom:1.5px solid var(--black);padding:5rem 3.5rem}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid rgba(255,255,255,0.3)}
-.stat-item{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,0.3);text-align:left}
-.stat-item:last-child{border-right:none}
-.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);font-weight:800;letter-spacing:-0.04em;color:var(--white);line-height:1;margin-bottom:0.4rem}
-.stat-label{font-size:0.82rem;color:rgba(255,255,255,0.7);line-height:1.55}
-
-/* FAQ */
-#faq{background:var(--off-white);border-bottom:1.5px solid var(--black)}
-.faq-inner{display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start;margin-top:3rem}
-.faq-list{display:flex;flex-direction:column;gap:0}
-.faq-item{border-bottom:1px solid var(--light-gray)}
-.faq-q{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:-0.01em;color:var(--black);padding:1.35rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;gap:1rem}
-.faq-arrow{font-size:1.1rem;transition:transform 0.2s;flex-shrink:0;font-weight:400}
-.faq-a{display:none;font-size:0.88rem;color:var(--mid-gray);line-height:1.85;padding-bottom:1.35rem}
-.faq-item.open .faq-arrow{transform:rotate(45deg)}
-.faq-item.open .faq-a{display:block}
-
-/* CTA SECTION */
-#cta{background:var(--black);color:var(--off-white);text-align:center;padding:8rem 3.5rem}
-#cta .section-label{color:rgba(245,243,238,0.35)}
-.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.8rem,6vw,6rem);font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--off-white);max-width:800px;margin:1rem auto 2rem}
-.cta-title .accent{color:var(--coral)}
-.cta-sub{font-size:1rem;color:rgba(245,243,238,0.5);max-width:420px;margin:0 auto 3rem;line-height:1.8}
-.btn-cta{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--black);background:var(--yellow);padding:1.1rem 2.5rem;text-decoration:none;border:1.5px solid var(--yellow);transition:background 0.2s,color 0.2s;display:inline-block}
-.btn-cta:hover{background:var(--coral);border-color:var(--coral);color:var(--white)}
-
-/* FOOTER */
-footer{background:var(--off-white);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;border-top:1.5px solid var(--black)}
-.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;letter-spacing:-0.01em;color:var(--black);text-decoration:none}
-.footer-links{display:flex;gap:2rem;list-style:none}
-.footer-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-gray);text-decoration:none;transition:color 0.2s}
-.footer-links a:hover{color:var(--black)}
-.footer-copy{font-size:0.7rem;color:rgba(15,15,15,0.3);letter-spacing:0.06em}
-
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.fade-up{animation:fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both}
-.d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}.d4{animation-delay:0.4s}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav{padding:1rem 1.25rem}
-  .nav-links{display:none}
-  section{padding:4rem 1.25rem}
-  #hero{padding:0}
-  .hero-content{padding:0 1.25rem 3rem}
-  h1{font-size:clamp(3rem,14vw,5rem)}
-  .shape-blob-coral{width:280px;height:280px;right:-20px}
-  .shape-blob-lav{width:160px;height:160px}
-  .hero-bottom{flex-direction:column;align-items:flex-start}
-  .services-top{flex-direction:column}
-  .services-grid{grid-template-columns:1fr}
-  .about-inner{grid-template-columns:1fr;gap:2.5rem}
-  .how-grid{grid-template-columns:1fr}
-  .how-step{border-right:none;border-bottom:1px solid var(--black)}
-  .who-inner{grid-template-columns:1fr}
-  .stats-grid{grid-template-columns:1fr 1fr}
-  .stat-item:nth-child(2){border-right:none}
-  .faq-inner{grid-template-columns:1fr}
-  footer{flex-direction:column;align-items:flex-start;padding:2rem 1.25rem}
-}
+/* VOICE a calm, confident studio page that matches the LinkedIn banner: white, airy, regular-weight type
+   IDEA light through frosted glass: soft neon glows of purple, orange and yellow bleeding in from the edges
+   PICTURE a large soft gradient glow behind the hero, echoed at the studio quote and the closing call to action
+   COLOUR pure white ground, near-black ink, warm greys; purple, orange and yellow only as light, orange for buttons
+   TYPE Figtree throughout, regular for headlines, semibold for the logo and labels
+   LAYOUT follows alkeme.space: nav, hero, ticker, services 2x2, studio, approach, who we serve, FAQ, CTA, footer */
+:root{color-scheme:light;--bg:#fff;--panel:#faf9f7;--ink:#141218;--mute:#5f5b63;--rule:#ebe8e3;--pur:#9b3cff;--org:#ff5a1f;--yel:#f5b800}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{position:relative;padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+h1,h2,h3,blockquote{font-weight:400;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1.04;max-width:17ch}
+h2{font-size:clamp(34px,4.2vw,56px);line-height:1.06}
+h3{font-size:clamp(22px,2vw,27px);line-height:1.15}
+p{margin:0}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
+.g-p{background:var(--pur)}.g-o{background:var(--org)}.g-y{background:var(--yel);opacity:.6}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pur),var(--org) 60%,var(--yel))}
+.lead{font-size:19px;color:var(--mute);max-width:52ch}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{font-size:23px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.logo img{display:block;height:40px;width:auto}
+.links{display:flex;gap:26px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:8px 0}
+.links a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--ink);color:var(--ink);border-radius:999px;transition:background .2s,color .2s}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:#fff}
+.cta.hot{border-color:var(--ink);background:var(--ink);color:#fff}
+.cta.hot:hover,.cta.hot:focus-visible{background:var(--org);border-color:var(--org)}
+.talk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:400;color:var(--ink);text-decoration:none;transition:color .2s}
+.talk span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.talk:hover,.talk:focus-visible{color:var(--org)}
+.hero .talk,.close .talk{font-size:19px}
+.cta.hot::after{content:"\2192"}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--pur);outline-offset:4px}
+.hero{overflow:hidden;padding-block:clamp(88px,10vw,150px) 0;text-align:center}
+.hero-c{display:grid;justify-items:center;gap:40px}
+.hero h1{max-width:none;margin-inline:auto;font-size:clamp(38px,5.6vw,76px)}
+@media(max-width:760px){.hero .br{display:none}}
+.hero .lead{max-width:46ch;margin-inline:auto}
+.horizon{position:relative;height:clamp(180px,20vw,260px);margin-top:clamp(8px,2vw,24px);margin-inline:calc(-1*max(5vw,16px))}
+.horizon svg{position:absolute;inset:0;width:100%;height:100%}
+.horizon{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ticker{border-block:1px solid var(--rule);overflow:hidden;white-space:nowrap;padding:18px 0;background:#fff}
+.ticker div{display:inline-flex;gap:28px;padding-left:28px;animation:roll 48s linear infinite;font-size:22px;letter-spacing:-.01em}
+.ticker span::after{content:"\2605";margin-left:28px;font-size:14px;vertical-align:middle;color:var(--org)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head.stacked{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc{padding:clamp(24px,3vw,40px);background:var(--panel);border:1px solid var(--rule);border-radius:20px;display:grid;gap:14px;align-content:start;transition:box-shadow .25s,transform .25s}
+.svc:hover{box-shadow:0 18px 50px -24px rgba(155,60,255,.35);transform:translateY(-2px)}
+.svc .lab{font-size:13px;font-weight:600;color:var(--mute)}
+.svc .lab b{color:var(--pur);margin-right:8px}
+.svc:nth-child(2) .lab b{color:var(--org)}
+.svc:nth-child(3) .lab b{color:#c98f00}
+.svc:nth-child(4) .lab b{color:var(--ink)}
+.svc p{color:var(--mute)}
+.svc .tags{font-size:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.studio{overflow:hidden}
+.studio .g1{width:420px;height:380px;right:-140px;top:10%}
+.studio .g2{width:300px;height:280px;right:120px;top:55%}
+.studio .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.studio .txt{display:grid;gap:18px;color:var(--mute);font-size:18px}
+.studio .txt strong{color:var(--ink);font-weight:600}
+.sign{color:var(--ink);font-size:22px;margin-top:8px}
+.sign span{display:block;font-size:14px;color:var(--mute)}
+.side{display:grid;gap:32px;position:sticky;top:100px}
+.studio-proof{display:grid;gap:32px;margin-top:40px}
+.photo{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px -30px rgba(155,60,255,.45),0 18px 40px -24px rgba(255,90,31,.35)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.stat{padding:24px 20px 24px 0;border-bottom:1px solid var(--rule)}
+.stat:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+.stat b{display:block;font-weight:400;font-size:clamp(44px,4.8vw,68px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stat.key b{background:linear-gradient(90deg,var(--pur),var(--org) 60%,var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{margin-top:10px;font-size:15px;color:var(--mute)}
+blockquote{font-size:clamp(26px,2.6vw,34px);line-height:1.18;padding:28px;border-radius:20px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:1px solid var(--rule)}
+.cite{margin-top:12px;padding-left:28px;font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.step{padding:28px 28px 0 0;display:grid;gap:12px;align-content:start}
+.step+.step{padding-left:28px;border-left:1px solid var(--rule)}
+.step .k{font-size:13px;font-weight:600;color:var(--pur)}
+.step:nth-child(2) .k{color:var(--org)}
+.step:nth-child(3) .k{color:#c98f00}
+.step p{color:var(--mute)}
+.ap-head{display:grid;justify-items:center;text-align:center;gap:16px;margin-bottom:clamp(40px,5vw,72px)}
+.ap-head .eyebrow{margin-bottom:0}
+.ap-head .lead{max-width:44ch}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.orbit-sticky{position:sticky;top:max(100px,calc(50vh - 240px))}
+.orbit-wrap{margin:0 auto;max-width:440px}
+.orbit{width:100%;height:auto;display:block;overflow:visible}
+.olab{font:600 15px Figtree,sans-serif;fill:#141218}
+.olab.soft{fill:#5f5b63;font-weight:400}
+.p{opacity:.18;transition:opacity .6s ease}
+.p .ln{stroke-width:1.6;transition:stroke-width .6s ease}
+#orbitFig[data-active="1"] .p1,#orbitFig[data-active="2"] .p2,#orbitFig[data-active="3"] .p3{opacity:1}
+#orbitFig[data-active="1"] .p1 .ln,#orbitFig[data-active="2"] .p2 .ln{stroke-width:3}
+.olegend{display:flex;justify-content:center;gap:22px;margin-top:20px;font-size:13px;font-weight:600;color:var(--mute)}
+.olegend span{opacity:.4;transition:opacity .4s}
+#orbitFig[data-active="1"] [data-s="1"],#orbitFig[data-active="2"] [data-s="2"],#orbitFig[data-active="3"] [data-s="3"]{opacity:1;color:var(--ink)}
+.steps-scroll{display:grid}
+.note{display:grid;gap:12px;align-content:center;min-height:62vh}
+.note h3{font-size:clamp(26px,2.6vw,36px)}
+.note p{color:var(--mute);max-width:38ch;font-size:18px}
+.note .k{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.sw{display:inline-block;flex:none}
+.sw.ring{width:16px;height:16px;border-radius:50%;border:1.6px solid var(--ink)}
+.sw.body{width:12px;height:12px;border-radius:50%;border:1.6px solid var(--ink);background:rgba(155,60,255,.12)}
+.sw.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--pur),var(--org) 60%,var(--yel));box-shadow:0 0 10px rgba(255,90,31,.5)}
+@media(prefers-reduced-motion:reduce){.p,.p .ln,.olegend span{transition:none}}
+@media(max-width:760px){.scrolly{grid-template-columns:minmax(0,1fr);gap:0}.orbit-sticky{top:72px;z-index:2;background:linear-gradient(#fff 85%,rgba(255,255,255,0));padding:12px 0 18px}.orbit-wrap{max-width:180px}.olegend{margin-top:10px}.note{min-height:52vh}}
+.who-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.who-left{display:grid;gap:24px;align-content:start}
+.who-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+.who-list li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px;display:flex;gap:14px;align-items:center}
+.who-list li::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pur),var(--org));flex:none}
+.portfolio{margin-top:48px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px}
+.logos img{display:block;width:auto;max-width:100%}
+.stats4{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats4 .stat{padding:24px 16px 24px 0}
+.stats4 .stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stats4 .stat b{font-size:clamp(36px,3.4vw,50px)}
+@media(max-width:640px){.stats4{grid-template-columns:minmax(0,1fr)}.stats4 .stat+.stat{padding-left:0;border-left:0}}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.faq{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--org);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);padding-bottom:24px;max-width:64ch}
+.end{position:relative;overflow:hidden}
+.end-glows{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+.end .e1{width:560px;height:440px;left:-180px;bottom:-160px}
+.end .e2{width:560px;height:440px;right:-180px;top:60px}
+.end .e3{width:420px;height:340px;right:28%;bottom:-200px}
+.end section,.end footer{position:relative}
+.close .wrap{display:grid;gap:28px}
+.close h2{font-size:clamp(42px,6.4vw,92px);line-height:1.02;max-width:15ch}
+.close .row2{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.close .mail{font-size:18px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+footer .copy{margin-left:auto}
+@media(max-width:900px){.hero-grid,.sec-head,.studio .wrap,.who-grid,.faq-wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step,.step+.step{padding:24px 0;border-left:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:640px){.links{display:none}nav .wrap{flex-wrap:nowrap;justify-content:space-between;gap:12px}.logo img{height:30px}.grid2{grid-template-columns:minmax(0,1fr)}.stat b{font-size:42px}.stat:nth-child(even){padding-left:14px}footer .copy{margin-left:0}.glow{opacity:.4}}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">Alkeme Space</a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#who">Who We Serve</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-  <a href="#cta" class="nav-cta">Work With Us</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="alkeme-lockup.svg" alt="alkeme space" width="1257" height="256"></a>
+    <a class="talk" href="#cta"><span>Let’s connect</span></a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-shapes" aria-hidden="true">
-    <div class="shape-blob-coral"></div>
-    <div class="shape-blob-lav"></div>
-    <div class="shape-dot-yellow"></div>
-    <div class="shape-ring"></div>
+<header class="band hero" id="top">
+  <div class="wrap hero-c">
+    <h1>Anyone can generate content.<br class="br"> Taste decides what’s worth saying.</h1>
+    <a class="talk" href="#cta"><span>Let’s connect</span></a>
   </div>
-  <div class="hero-content">
-    <p class="hero-eyebrow fade-up">Digital marketing for beauty, wellness & women's health</p>
-    <h1 class="fade-up d1">Finally, a studio<br>that gets<br><span class="accent">this world.</span></h1>
-    <div class="hero-bottom fade-up d2">
-      <p class="hero-desc">Marketing for beauty, wellness, and women's health brands — from a founder who's lived inside this world for over a decade.</p>
-      <div class="hero-actions">
-        <a href="#cta" class="btn-primary">Let's Partner Up</a>
-        <a href="#services" class="btn-outline">See Services</a>
+  <div class="horizon" aria-hidden="true">
+    <svg id="hzsvg" viewBox="0 0 1200 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hz" x1="0" x2="1">
+          <stop offset="0" stop-color="#9b3cff"><animate attributeName="stop-color" values="#9b3cff;#ff5a1f;#f5b800;#9b3cff" dur="14s" repeatCount="indefinite"/></stop>
+          <stop offset=".6" stop-color="#ff5a1f"><animate attributeName="stop-color" values="#ff5a1f;#f5b800;#9b3cff;#ff5a1f" dur="14s" repeatCount="indefinite"/></stop>
+          <stop offset="1" stop-color="#f5b800"><animate attributeName="stop-color" values="#f5b800;#9b3cff;#ff5a1f;#f5b800" dur="14s" repeatCount="indefinite"/></stop>
+        </linearGradient>
+        <linearGradient id="hzs" x1="0" x2="1"><stop offset="0" stop-color="#9b3cff"/><stop offset=".6" stop-color="#ff5a1f"/><stop offset="1" stop-color="#f5b800"/></linearGradient>
+        <linearGradient id="spark" x1="-.3" x2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6c2" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          <animate attributeName="x1" values="-.3;1" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="0;1.3" dur="6s" repeatCount="indefinite"/>
+        </linearGradient>
+        <radialGradient id="hf" cx=".5" cy="0" r=".7">
+          <stop offset="0" stop-color="#ff5a1f" stop-opacity=".35"><animate attributeName="stop-color" values="#ff5a1f;#9b3cff;#f5b800;#ff5a1f" dur="14s" repeatCount="indefinite"/></stop>
+          <stop offset=".45" stop-color="#9b3cff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="600" cy="420" rx="760" ry="330" fill="url(#hf)"><animate attributeName="fill-opacity" from="0" to="1" begin="0s" dur="2s" fill="freeze"/><animate attributeName="ry" values="330;350;330" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;1;.85" dur="8s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="600" cy="420" rx="760" ry="330" fill="none" stroke="url(#hzs)" stroke-width="10" opacity="0" vector-effect="non-scaling-stroke" filter="blur(6px)"><animate attributeName="opacity" from="0" to=".3" begin="1.2s" dur="3s" fill="freeze"/></ellipse>
+      <ellipse cx="600" cy="420" rx="760" ry="330" fill="none" stroke="url(#hz)" stroke-width="1.5" opacity="0" vector-effect="non-scaling-stroke"><animate attributeName="opacity" from="0" to=".75" begin="1.2s" dur="3s" fill="freeze"/></ellipse>
+      <ellipse cx="600" cy="420" rx="760" ry="330" fill="none" stroke="url(#spark)" stroke-width="3" opacity="0" vector-effect="non-scaling-stroke"><animate attributeName="opacity" from="0" to="1" begin="2.5s" dur="1.5s" fill="freeze"/></ellipse>
+    </svg>
+  </div>
+</header>
+
+
+<section class="band studio" id="about" style="padding-top:clamp(32px,4vw,56px)">
+  <span class="glow g-p g1"></span><span class="glow g-y g2"></span>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">The Studio</p>
+      <h2 style="margin-bottom:32px">Human taste in the age of AI.</h2>
+      <div class="txt">
+        <p>I'm Meera. I believe AI is a creative tool that can 10x the person behind it.</p>
+        <p>But in the age of AI, we're getting more and more AI slop. Posts that all sound the same. Brands that sound like everyone else.</p>
+        <p><strong>What we need now are humans with judgment and taste. That's what I bring.</strong></p>
+        <p>I use AI every day to research, draft and build. Then I decide what a brand stands for, what it would never say and which story is worth telling, and I make sure it sounds like a real person said it.</p>
+        <p class="sign">Meera<span>Founder &amp; Creative Director</span></p>
+      </div>
+      <div class="studio-proof">
+      <div>
+        <blockquote>AI can 10x the person behind it. It can't decide what's worth saying.</blockquote>
+        <p class="cite">Alkeme Space philosophy</p>
+      </div>
+      </div>
+    </div>
+    <div class="side">
+      <figure class="photo"><img src="meera.jpg" alt="Meera, founder of Alkeme Space, smiling in a warm, plant-filled room" width="900" height="1090"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band approach" id="approach">
+  <div class="wrap">
+    <div class="ap-head">
+      <p class="eyebrow">Our Approach</p>
+      <h2>Human judgment. AI capability.</h2>
+      <p class="lead">AI does the volume. Taste makes the call. You get a brand that grows without sounding like a machine.</p>
+    </div>
+    <div class="scrolly">
+      <div class="orbit-sticky">
+        <figure class="orbit-wrap" id="orbitFig" data-active="1" aria-label="The Alkeme orbit. The outer ring is human immersion around the brand, the body inside is AI doing the volume, and the light rising above is human taste making the call.">
+          <svg viewBox="0 0 400 400" class="orbit">
+            <defs>
+              <linearGradient id="lg-orbit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b3cff"/><stop offset=".6" stop-color="#ff5a1f"/><stop offset="1" stop-color="#f5b800"/></linearGradient>
+              <radialGradient id="dot-glow"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+              <radialGradient id="body-glow"><stop offset="0" stop-color="#9b3cff" stop-opacity=".16"/><stop offset="1" stop-color="#9b3cff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g class="p p1"><circle cx="200" cy="200" r="176" fill="none" stroke="#141218" class="ln"/></g>
+            <g class="p p2"><circle cx="200" cy="296" r="80" fill="url(#body-glow)"/><circle cx="200" cy="296" r="80" fill="none" stroke="#141218" class="ln"/><text x="200" y="301" text-anchor="middle" class="olab">AI</text></g>
+            <g class="p p3"><circle cx="200" cy="80" r="44" fill="url(#dot-glow)"><animate attributeName="r" values="34;54;34" dur="4s" repeatCount="indefinite"/></circle><circle cx="200" cy="80" r="22" fill="url(#lg-orbit)"/><text x="200" y="142" text-anchor="middle" class="olab soft">taste</text></g>
+          </svg>
+        </figure>
+      </div>
+      <div class="steps-scroll">
+        <div class="note" data-step="1">
+          <span class="k"><i class="sw ring"></i>Step 01 · Human</span>
+          <h3>Deep Brand Immersion</h3>
+          <p>I surround your brand first: your market, your buyers and your founders’ story, until I can explain why you matter better than the pitch deck does.</p>
+        </div>
+        <div class="note" data-step="2">
+          <span class="k"><i class="sw body"></i>Step 02 · AI</span>
+          <h3>AI-Augmented Strategy</h3>
+          <p>Inside the ring, agents do the heavy lifting: research, first drafts and tracking. Speed and consistency without hiring a team.</p>
+        </div>
+        <div class="note" data-step="3">
+          <span class="k"><i class="sw dot"></i>Step 03 · Human</span>
+          <h3>Execution with Taste</h3>
+          <p>The light rising above is the call only a person can make: what’s worth saying, how it should sound and who it’s for.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker">
-    <span class="ticker-item">Content Strategy</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Brand Positioning</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Social Media</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Founder Brands</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">AI-Powered Workflows</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Email Marketing</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Women's Health + Wellness</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Beauty Industry</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Content Strategy</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Brand Positioning</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Social Media</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Founder Brands</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">AI-Powered Workflows</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Email Marketing</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Women's Health + Wellness</span><span class="ticker-item star">★</span>
-    <span class="ticker-item">Beauty Industry</span><span class="ticker-item star">★</span>
+<section class="band" id="who" style="padding-top:0">
+  <div class="wrap who-grid">
+    <div class="who-left">
+      <div>
+        <p class="eyebrow">Who We Serve</p>
+        <h2>Built for brands with something to say.</h2>
+      </div>
+      <p class="lead">Founder-led companies with a great product and no voice yet, often in categories people assume are boring. They usually aren't.</p>
+      <div><a class="cta" href="#cta">See if we're a fit</a></div>
+    </div>
+    <div>
+      <p class="eyebrow">One new company page, first month</p>
+      <div class="stats stats4" id="stats4"></div>
+    </div>
   </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq-wrap">
+    <h2>Questions? We got you.</h2>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<div class="end">
+  <div class="end-glows" aria-hidden="true"><span class="glow g-p e1"></span><span class="glow g-o e2"></span><span class="glow g-y e3"></span></div>
+<section class="band close" id="cta">
+  <div class="wrap">
+    <h2>Become the voice of your industry.</h2>
+    <p class="lead">Tell me about your brand and who you want listening. I'll tell you honestly if I can help.</p>
+    <div class="row2">
+      <a class="talk" href="mailto:meera@alkeme.space"><span>Let’s connect</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="alkeme-lockup.svg" alt="alkeme space" width="1257" height="256"></a>
+    <nav aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#who">Who We Serve</a>
+      <a href="mailto:meera@alkeme.space">Contact</a>
+    </nav>
+    <span class="copy">&copy; 2026 Alkeme Space. All rights reserved.</span>
+  </div>
+</footer>
 </div>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="services-top">
-    <div>
-      <p class="section-label">What We Do</p>
-      <h2 class="section-title">Full-stack<br><span class="accent">marketing.</span></h2>
-    </div>
-    <p class="services-tagline">We specialize in brands women trust — beauty, wellness, postpartum, women's health. Every service is rooted in deep category knowledge, not generic playbooks.</p>
-  </div>
-  <div class="services-grid">
-    <div class="svc">
-      <div class="svc-num">01 — SOCIAL + CONTENT</div>
-      <h3 class="svc-name">Content Strategy &amp; Social Media</h3>
-      <p class="svc-desc">Platform-native strategy built for the way women actually consume content. We handle the ideas, the trends, the execution — so your brand shows up with intention, every single time.</p>
-      <span class="svc-tag">Instagram · LinkedIn · TikTok · X</span>
-    </div>
-    <div class="svc">
-      <div class="svc-num">02 — PERSONAL BRAND</div>
-      <h3 class="svc-name">Founder &amp; Personal Brand</h3>
-      <p class="svc-desc">For the visionary who is the brand. We develop the narrative architecture, voice, and content ecosystem that turns lived experience into magnetic thought leadership.</p>
-      <span class="svc-tag">Positioning · LinkedIn · Speaking</span>
-    </div>
-    <div class="svc">
-      <div class="svc-num">03 — BRAND STRATEGY</div>
-      <h3 class="svc-name">Brand Positioning &amp; Messaging</h3>
-      <p class="svc-desc">Before content, the foundation has to be right. We build or sharpen your brand identity — category positioning, messaging framework, tone of voice — so everything that follows has roots.</p>
-      <span class="svc-tag">Messaging · Voice · Story</span>
-    </div>
-    <div class="svc">
-      <div class="svc-num">04 — EMAIL + COMMUNITY</div>
-      <h3 class="svc-name">Email &amp; Community Growth</h3>
-      <p class="svc-desc">Your list is your most durable asset. We design email programs that build real relationships — from welcome sequences to newsletters — built to convert without feeling like marketing.</p>
-      <span class="svc-tag">Kit · Flows · Segmentation</span>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <p class="section-label">The Studio</p>
-  <h2 class="section-title">Marketing that knows<br>this world <span class="accent">from the inside.</span></h2>
-  <div class="about-inner">
-    <div class="about-copy">
-      <p class="big">I'm Meera — founder of Alkeme Space. Before building this studio, I spent over a decade inside the beauty and women's health world, understanding what moves the women who buy from these brands.</p>
-      <p>Alkeme Space is built for brands that need more than posts and campaigns. We bring <strong>strategic depth, category intuition, and AI-powered efficiency</strong> to founders who are ready to build something that lasts.</p>
-      <p>This isn't a commodity service. It's a creative partnership — human-led strategy, enhanced by the most powerful AI tools available, all in service of your brand's truest expression.</p>
-      <div class="founder-tag"><div class="founder-dot"></div>Meera, Founder &amp; Creative Director</div>
-    </div>
-    <div>
-      <div class="about-visual-grid">
-        <div class="about-card highlight">
-          <div class="about-card-num">10+</div>
-          <div class="about-card-label">Years in beauty &amp; women's wellness</div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-num">100%</div>
-          <div class="about-card-label">Human strategy — AI-optimized execution</div>
-        </div>
-        <div class="about-card tall">
-          <div class="quote-text">"We don't just implement — we innovate. Your brand works better with the right strategic partner."</div>
-          <div class="quote-attr">Alkeme Space Philosophy</div>
-        </div>
-      </div>
-    </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW WE WORK -->
-<section id="how">
-  <p class="section-label">Our Approach</p>
-  <h2 class="section-title">Human intelligence.<br><span class="accent">AI capability.</span></h2>
-  <div class="how-grid">
-    <div class="how-step">
-      <div class="how-step-num">STEP 01</div>
-      <h3 class="how-step-title">Deep Brand Immersion</h3>
-      <p class="how-step-desc">We start with understanding — your brand's soul, your audience's inner life, your category's unspoken rules. No templates. No shortcuts. This is where the real work begins.</p>
-    </div>
-    <div class="how-step">
-      <div class="how-step-num">STEP 02</div>
-      <h3 class="how-step-title">AI-Augmented Strategy</h3>
-      <p class="how-step-desc">We use the most powerful AI tools available to build systems, surface insights, and accelerate production — always in service of a strategy that was human-crafted first.</p>
-    </div>
-    <div class="how-step">
-      <div class="how-step-num">STEP 03</div>
-      <h3 class="how-step-title">Execution with Taste</h3>
-      <p class="how-step-desc">Content, campaigns, and community — delivered on time, on brand, built to compound. We obsess over the quality of everything that carries your name into the world.</p>
-    </div>
-  </div>
-</section>
-
-<!-- WHO WE SERVE -->
-<section id="who">
-  <p class="section-label">Who We Serve</p>
-  <div class="who-inner">
-    <div>
-      <h2 class="section-title">Built for<br>brands<br><span class="accent">women love.</span></h2>
-      <p class="who-sub">We work best with purpose-driven founders and brands at the intersection of beauty, wellness, and women's health — at any stage of growth.</p>
-      <div class="who-big-cta">
-        <a href="#cta" class="btn-primary">See if we're a fit</a>
-      </div>
-    </div>
-    <div>
-      <ul class="who-list">
-        <li><div class="who-dot"></div>Beauty &amp; skincare brands (indie to scaling)</li>
-        <li><div class="who-dot"></div>Women's health &amp; wellness companies</li>
-        <li><div class="who-dot"></div>Postpartum, maternal &amp; perinatal care brands</li>
-        <li><div class="who-dot"></div>Ayurvedic, herbal &amp; functional wellness</li>
-        <li><div class="who-dot"></div>Founder-led CPG brands in growth mode</li>
-        <li><div class="who-dot"></div>Visionary founders building personal brands</li>
-        <li><div class="who-dot"></div>AI-native startups in health &amp; wellness</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- STATS BAND -->
-<section id="stats">
-  <div class="stats-grid">
-    <div class="stat-item">
-      <div class="stat-num">10+</div>
-      <div class="stat-label">Years deep in beauty &amp;<br>women's wellness</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">2×</div>
-      <div class="stat-label">Faster delivery through<br>AI-powered workflows</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Human strategy behind<br>every deliverable</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Content systems built<br>to compound over time</div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="faq-inner">
-    <div>
-      <p class="section-label">FAQ</p>
-      <h2 class="section-title">Questions?<br><span class="accent">We got you.</span></h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item open">
-        <div class="faq-q">What kinds of brands do you work with? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">We specialize in beauty, skincare, women's health, wellness, and postpartum care brands — from indie founders to scaling CPG companies. If your brand was built for women and rooted in purpose, we're probably a fit.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What makes Alkeme Space different? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">Most agencies apply generic playbooks. We bring over a decade of lived category experience in beauty and women's wellness — we know your customer, your competitors, and your cultural context. We also layer AI workflows on top of that expertise, so you get senior-level strategy at a pace that would otherwise require a full team.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How does the AI piece work? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">AI is our force multiplier — never our replacement for craft. Strategy, brand voice, creative direction, and judgment are always human. We use AI tools to move faster, stay consistent, and build systems that scale — without compromising quality or character.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do you offer retainers or project-based work? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">Both. We have monthly retainer options for ongoing strategy and execution, and focused project engagements for brand positioning, launch campaigns, or content system builds. We'll match the right structure to where you are.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How quickly will we see results? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">Most clients see meaningful traction within 60–90 days. We set clear benchmarks up front and provide transparent reporting throughout — so you're never guessing about what's working.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="cta">
-  <p class="section-label">Ready to Begin</p>
-  <h2 class="cta-title">Never worry about<br>your marketing <span class="accent">again.</span></h2>
-  <p class="cta-sub">Let's talk about what you're building — and how we help it reach the women it was made for.</p>
-  <a href="mailto:meera@alkeme.space" class="btn-cta">Let's Have a Chat</a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <a href="#" class="footer-logo">Alkeme Space</a>
-  <ul class="footer-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#who">Who We Serve</a></li>
-    <li><a href="mailto:meera@alkeme.space">Contact</a></li>
-  </ul>
-  <p class="footer-copy">© 2026 Alkeme Space. All rights reserved.</p>
-</footer>
-
 <script>
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click',()=>{
-    const item=q.parentElement;
-    const wasOpen=item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
-    if(!wasOpen)item.classList.add('open');
-  });
-});
+{
+  const fig = document.getElementById('orbitFig');
+  const notes = [...document.querySelectorAll('.steps-scroll .note')];
+  const ring = fig ? fig.querySelector('svg') : null;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!ring) return;
+    const r = ring.getBoundingClientRect();
+    const mid = (r.top + r.bottom) / 2;
+    let best = 1, bestD = Infinity;
+    notes.forEach(el => {
+      const n = el.getBoundingClientRect();
+      const c = (n.top + n.bottom) / 2;
+      const out = Math.max(0, r.top - c, c - r.bottom);
+      el.style.opacity = Math.max(0.25, 1 - out / 220).toFixed(3);
+      const d = Math.abs(c - mid);
+      if (d < bestD) { bestD = d; best = el.dataset.step; }
+    });
+    fig.dataset.active = best;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  const hz = document.getElementById('hzsvg');
+  if (hz && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hz.setCurrentTime(6); hz.pauseAnimations(); }
+
+
+
+  const stats = [
+    ['5,090%', 'Follower growth in 18 days, all organic', true],
+    ['287K', 'Organic impressions in the first month', false],
+    ['48%', 'Of followers are director level or above', false]
+  ];
+  document.getElementById('stats4').innerHTML = stats.map(([n, t, k]) => `<div class="stat${k ? ' key' : ''}"><b>${n}</b><p>${t}</p></div>`).join('');
+
+  const faq = [
+    ['What kinds of brands do you work with?', 'Founder-led companies with a strong product and a quiet brand, from B2B and CPG to AI startups and wellness. If your buyers are on LinkedIn, I can help them find you.'],
+    ['What makes Alkeme Space different?', 'Most studios give you volume or taste. I give you both: AI for speed, and a storyteller who decides what’s worth saying. And I build audiences around your ideal customer, not a generic following.'],
+    ['How does the AI piece work?', 'AI handles research, first drafts, formatting and tracking. I handle what we believe, what we’d never say and which story is worth telling. You get speed without the slop.'],
+    ['Do you offer retainers or project-based work?', 'Both. Most brands start with a positioning or rebrand project, then keep me on as an embedded Head of Brand.'],
+    ['How quickly will we see results?', 'On my most recent company page, the first post broke out in week two and followers grew 5,090% in 18 days. Every brand is different, so we set honest goals together.']
+  ];
+  document.getElementById('faq-list').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
 </script>
 </body>
 </html>
